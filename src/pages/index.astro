@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import Faq from '../components/Faq.astro';
-import PhotoSlot from '../components/PhotoSlot.astro';
 import { site, faqs } from '../data/site';
 import { img } from '../lib/img';
 
@@ -24,6 +23,15 @@ const learn = [
   { title: 'Skill Development and Team Learning', text: 'Participants learn charcuterie artistry while uncovering lessons in collaboration, adaptability, creativity and soft skills that extend far beyond the board.', icon: '/images/workshop/icon-skills.png' },
   { title: 'Team Transformation and Outcomes', text: 'Teams leave energized, connected and ready to communicate more effectively.', icon: '/images/workshop/icon-outcomes.png' },
   { title: 'Investment', text: 'Workshops range from $1,750 to $2,500 for groups of 12 to 20. Custom pricing and larger groups are available.', icon: '/images/workshop/icon-investment.png' },
+];
+
+const gallery = [
+  { src: '/images/gallery/blindfold-challenge.jpg', alt: 'Blindfolded participant building a charcuterie box while teammates guide him' },
+  { src: '/images/gallery/team-with-board.jpg', alt: 'Nonprofit team smiling behind the charcuterie board they built' },
+  { src: '/images/gallery/finished-boards-conference-room.jpg', alt: 'Finished team charcuterie boards on a corporate conference room table' },
+  { src: '/images/gallery/blindfold-build.jpg', alt: 'Blindfolded participant placing food in a box during a communication challenge' },
+  { src: '/images/gallery/large-group.jpg', alt: 'Facilitator leading a large group team building workshop' },
+  { src: '/images/gallery/finished-board.jpg', alt: 'Close-up of a finished charcuterie board built by a team' },
 ];
 
 const schema = [
@@ -50,6 +58,9 @@ const schema = [
   schema={schema}
 >
   <section class="hero" style={`--hero:url('${img('/images/workshop/hero.jpg')}')`}>
+    <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="/images/workshop/hero-video-poster.jpg" aria-hidden="true">
+      <source src="/video/hero-loop.mp4" type="video/mp4" />
+    </video>
     <div class="container hero__inner">
       <span class="eyebrow">Communication, Leadership and Team Building Workshop</span>
       <h1>Corporate Team Building in Lansing, <em>Built Around the Board</em></h1>
@@ -172,10 +183,9 @@ const schema = [
         <h2>Photos from the room</h2>
       </div>
       <div class="grid gallery">
-        <img src={img('/images/workshop/board-team.jpeg')} alt="Team gathered around a charcuterie board during a workshop" class="photo" loading="lazy" width="480" height="360" />
-        <PhotoSlot label="Workshop photo 2" />
-        <PhotoSlot label="Workshop photo 3" />
-        <PhotoSlot label="Workshop photo 4" />
+        {gallery.map((g) => (
+          <img src={g.src} alt={g.alt} class="photo" loading="lazy" width="800" height="600" />
+        ))}
       </div>
     </div>
   </section>
@@ -202,7 +212,11 @@ const schema = [
 
 <style>
   .hero { position: relative; color: var(--cream); background: linear-gradient(90deg, rgba(19,38,29,.92) 0%, rgba(19,38,29,.72) 55%, rgba(19,38,29,.35) 100%), var(--hero) center / cover no-repeat; }
-  .hero__inner { padding-block: clamp(5rem, 12vw, 9rem); max-width: var(--max); }
+  .hero { overflow: hidden; isolation: isolate; }
+  .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(19,38,29,.92) 0%, rgba(19,38,29,.75) 55%, rgba(19,38,29,.45) 100%); }
+  @media (prefers-reduced-motion: reduce) { .hero__video { display: none; } }
+  .hero__inner { position: relative; padding-block: clamp(5rem, 12vw, 9rem); max-width: var(--max); }
   .hero .eyebrow { color: #9FD3B4; }
   .hero h1 { color: var(--cream); max-width: 16ch; }
   .hero__sub { font-size: 1.2rem; max-width: 56ch; color: #e6eee9; }
@@ -223,7 +237,7 @@ const schema = [
   .learn__item p { color: var(--stone); margin: 0; }
   .video { margin: 2rem auto 0; max-width: 960px; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--forest); }
   .video iframe { width: 100%; height: 100%; border: 0; }
-  .gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-top: 2rem; }
+  .gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: 2rem; }
   .gallery .photo { aspect-ratio: 4 / 3; }
   .gform { width: 100%; height: 620px; border: 0; border-radius: var(--radius); background: var(--white); }
 </style>

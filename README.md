@@ -16,3 +16,6 @@ Until `fetch-images` runs, pages load images straight from Square's CDN.
 - Photo slots for new photos: search `PhotoSlot` (home page gallery)
 - Old Square URLs: `public/_redirects` (Netlify 301s)
 - Quote form: `src/components/QuoteForm.astro` (Netlify Forms, name "quote", redirects to /thanks)
+
+## Deploys
+Netlify (free plan) only builds commits authored by the theboardworkshop GitHub account. In this repo, set: git config user.email theboardworkshop@fauvedigital.com

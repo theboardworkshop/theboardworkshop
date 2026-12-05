@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Privacy Policy | The Board Workshop" description="How The Board Experience collects, uses and protects information submitted through our website and forms.">
+  <section class="section">
+    <div class="container prose">
+      <h1>Privacy Policy</h1>
+      <p class="muted">Effective date: December 2025</p>
+      <p>The Board Experience respects your privacy and is committed to protecting the personal information you share with us. This policy explains how we collect, use and safeguard information submitted through our website, forms and advertising campaigns, including LinkedIn Lead Gen Forms.</p>
+      <h2>Information We Collect</h2>
+      <p>We may collect personal information you voluntarily provide, including:</p>
+      <ul>
+        <li>Name</li>
+        <li>Email address</li>
+        <li>Company name</li>
+        <li>Job title</li>
+        <li>Phone number</li>
+        <li>Any information you submit through inquiry or lead forms</li>
+      </ul>
+      <h2>How We Use Your Information</h2>
+      <ul>
+        <li>Respond to inquiries and requests</li>
+        <li>Schedule conversations or workshops</li>
+        <li>Provide information about The Board Experience services</li>
+        <li>Follow up about team building and leadership workshops</li>
+        <li>Share relevant updates related to your inquiry</li>
+      </ul>
+      <p>We do not use your information for purposes unrelated to your original request.</p>
+      <h2>Sharing of Information</h2>
+      <p>We do not sell or rent personal information. Your data may be processed using trusted third-party tools such as email, scheduling or website platforms solely to support communication and service delivery.</p>
+      <h2>Data Security</h2>
+      <p>We take reasonable administrative and technical measures to protect personal information from unauthorized access, misuse or disclosure.</p>
+      <h2>Your Choices and Rights</h2>
+      <p>You may request access to, correction of or deletion of your personal information at any time. You may also opt out of future communications by contacting us directly.</p>
+      <h2>Contact</h2>
+      <p>Questions about this policy? Contact The Board Experience at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</Base>

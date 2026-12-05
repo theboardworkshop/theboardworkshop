@@ -1,0 +1,47 @@
+---
+import { nav } from '../data/site';
+import { img } from '../lib/img';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="brand" aria-label="The Board Experience home">
+      <img src={img('/images/brand/graze-craze-logo.png')} alt="Graze Craze Charcuterie Boards and Boxes" width="160" height="40" />
+      <span class="wordmark">The Board <em>Experience</em></span>
+    </a>
+    <input type="checkbox" id="menu-toggle" class="sr-only" />
+    <label for="menu-toggle" class="menu-btn" aria-label="Menu"><span></span><span></span><span></span></label>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+      <a href="/contact" class="btn btn--coral">Get a Quote</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(250,246,238,.94); backdrop-filter: blur(8px); border-bottom: 1px solid #e6e0d3; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 76px; }
+  .brand { display: flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--forest); }
+  .brand img { height: 36px; width: auto; }
+  .wordmark { font-family: var(--display); font-size: 1.15rem; font-weight: 600; padding-left: .9rem; border-left: 1px solid #d8d1c2; white-space: nowrap; }
+  .wordmark em { font-weight: 400; }
+  nav { display: flex; align-items: center; gap: 1.75rem; }
+  nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+  nav ul a { text-decoration: none; font-weight: 500; color: var(--forest); font-size: .98rem; }
+  nav ul a[aria-current='page'], nav ul a:hover { color: var(--herb); text-decoration: underline; text-decoration-thickness: 2px; }
+  nav .btn { padding: .75rem 1.25rem; font-size: .95rem; }
+  .menu-btn { display: none; }
+  @media (max-width: 900px) {
+    .wordmark { display: none; }
+    .menu-btn { display: grid; gap: 5px; cursor: pointer; padding: .5rem; }
+    .menu-btn span { width: 24px; height: 2px; background: var(--forest); display: block; }
+    nav { display: none; position: absolute; top: 76px; left: 0; right: 0; background: var(--cream); flex-direction: column; align-items: stretch; padding: 1rem 1.25rem 1.5rem; border-bottom: 1px solid #e6e0d3; }
+    nav ul { flex-direction: column; gap: .25rem; }
+    nav ul a { display: block; padding: .6rem 0; font-size: 1.1rem; }
+    #menu-toggle:checked ~ nav { display: flex; }
+    #menu-toggle:focus-visible + .menu-btn { outline: 3px solid var(--coral); }
+  }
+</style>

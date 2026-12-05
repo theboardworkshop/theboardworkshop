@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { site } from '../data/site';
+---
+<Base
+  title="Book a Team Building Workshop | Okemos, MI"
+  description="Request a quote for The Board Experience, a 2-hour team building workshop held at your location in Lansing, Okemos, East Lansing and Mid-Michigan. $1,750 to $2,500 for 12 to 20 people."
+>
+  <section class="section section--sage">
+    <div class="container grid grid-2 wrap">
+      <div>
+        <span class="eyebrow">Get a Quote</span>
+        <h1>Get a Quote <em>for Your Team</em></h1>
+        <p class="lede">Tell us about your group, goals and timing. We'll follow up within one business day to plan your workshop.</p>
+        <ul class="facts">
+          <li><strong>Length:</strong> 2 hours, professionally facilitated</li>
+          <li><strong>Group size:</strong> 12 to 20 is ideal, larger groups available</li>
+          <li><strong>Price:</strong> $1,750 to $2,500, all-inclusive</li>
+          <li><strong>Location:</strong> Your office or event space in Mid-Michigan. Travel available, fee may apply.</li>
+        </ul>
+        <p>
+          <a href={site.phoneHref}>{site.phone}</a><br />
+          <a href={`mailto:${site.email}`}>{site.email}</a><br />
+          {site.street}, {site.city}, {site.region}
+        </p>
+      </div>
+      <QuoteForm />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .wrap { align-items: start; }
+  .facts { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: .6rem; }
+</style>

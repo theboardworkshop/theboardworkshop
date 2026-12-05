@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { img } from '../../lib/img';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}
+const { post, posts } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const related = posts.filter((p) => p.id !== post.id).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.description,
+  image: new URL(img(d.image), site.url).href,
+  datePublished: d.pubDate.toISOString(),
+  dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+  author: { '@type': 'Organization', name: 'The Board Experience', url: site.url },
+  publisher: { '@id': `${site.url}/#business` },
+  mainEntityOfPage: new URL(`/blog/${post.id}`, site.url).href,
+}];
+---
+<Base title={`${d.title} | The Board Experience`} description={d.description} image={d.image} type="article" schema={schema}>
+  <article>
+    <header class="section section--sage post-head">
+      <div class="container narrow">
+        <a href="/blog" class="eyebrow">← Blog</a>
+        <h1>{d.title}</h1>
+        <p class="lede">{d.description}</p>
+      </div>
+    </header>
+    <div class="container narrow">
+      <img src={img(d.image)} alt={d.imageAlt} class="photo hero-img" width="960" height="540" />
+    </div>
+    <div class="section container narrow">
+      <div class="prose"><Content /></div>
+      <aside class="cta">
+        <h2>Plan a team building workshop in Lansing</h2>
+        <p>The Board Experience is a 2-hour facilitated workshop held at your location. Groups of 12 to 20, from $1,750 to $2,500.</p>
+        <a href="/contact" class="btn btn--coral">Get a Quote</a>
+      </aside>
+    </div>
+  </article>
+  <section class="section section--sage">
+    <div class="container">
+      <h2>More team building ideas</h2>
+      <ul class="related">
+        {related.map((p) => <li><a href={`/blog/${p.id}`}>{p.data.title}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .post-head { padding-bottom: 6rem; }
+  .post-head h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); }
+  .post-head .eyebrow { text-decoration: none; }
+  .hero-img { margin-top: -4rem; aspect-ratio: 16 / 9; box-shadow: 0 12px 32px rgba(19,38,29,.12); }
+  .cta { margin-top: 3rem; padding: 2rem; border-radius: var(--radius); background: var(--green); color: var(--cream); }
+  .cta h2 { color: var(--cream); font-size: 1.6rem; }
+  .related { list-style: none; padding: 0; display: grid; gap: .75rem; }
+  .related a { font-family: var(--display); font-size: 1.2rem; }
+</style>

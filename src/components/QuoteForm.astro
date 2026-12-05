@@ -1,0 +1,43 @@
+---
+// Netlify Forms: detected at deploy time via data-netlify. Spam: honeypot field.
+---
+<form name="quote" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="company_website" class="quote-form">
+  <input type="hidden" name="form-name" value="quote" />
+  <p class="sr-only"><label>Leave this empty: <input name="company_website" tabindex="-1" autocomplete="off" /></label></p>
+  <div class="row">
+    <label>Full name<span aria-hidden="true">*</span><input name="name" autocomplete="name" required /></label>
+    <label>Email<span aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" required /></label>
+  </div>
+  <div class="row">
+    <label>Phone<input type="tel" name="phone" autocomplete="tel" /></label>
+    <label>Organization<input name="organization" autocomplete="organization" /></label>
+  </div>
+  <div class="row">
+    <label>Group size
+      <select name="group_size">
+        <option value="">Select</option>
+        <option>Under 12</option>
+        <option>12 to 20</option>
+        <option>21 to 40</option>
+        <option>40+</option>
+      </select>
+    </label>
+    <label>Preferred date or month<input name="preferred_date" placeholder="e.g. March 2027" /></label>
+  </div>
+  <label>Workshop location (city)<input name="location" placeholder="e.g. Lansing, our office" /></label>
+  <label>Tell us about your team and goals<textarea name="message" rows="4"></textarea></label>
+  <button type="submit" class="btn btn--green">Request a Quote</button>
+  <p class="fine">We'll reply within one business day. See our <a href="/privacy-policy">privacy policy</a>.</p>
+</form>
+
+<style>
+  .quote-form { display: grid; gap: 1rem; background: var(--white); padding: clamp(1.5rem, 4vw, 2.25rem); border-radius: var(--radius); box-shadow: 0 8px 28px rgba(19,38,29,.08); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  label { display: grid; gap: .35rem; font-weight: 500; font-size: .95rem; color: var(--forest); }
+  label span { color: var(--coral-text); margin-left: 2px; }
+  input, select, textarea { font: inherit; font-weight: 400; padding: .8rem .9rem; border: 1.5px solid #cfd8d2; border-radius: 10px; background: var(--cream); color: var(--forest); width: 100%; }
+  input:focus, select:focus, textarea:focus { border-color: var(--herb); outline: none; box-shadow: 0 0 0 3px rgba(47,122,80,.18); }
+  button { justify-self: start; }
+  .fine { font-size: .85rem; color: var(--stone); margin: 0; }
+</style>

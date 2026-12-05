@@ -1,0 +1,76 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/dm-sans';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import { img } from '../lib/img';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  schema?: object[];
+  noindex?: boolean;
+}
+const { title, description, image = '/images/workshop/hero.jpg', type = 'website', schema = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', site.url).href;
+const ogImage = new URL(img(image), site.url).href;
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site.url}/#business`,
+  name: 'The Board Experience',
+  alternateName: 'The Board Workshop',
+  description: 'A 2-hour, professionally facilitated corporate team building workshop using charcuterie, created by Graze Craze Charcuterie in Okemos, Michigan.',
+  url: site.url,
+  email: site.email,
+  telephone: '+1-517-709-2828',
+  priceRange: '$1,750 - $2,500',
+  image: new URL(img('/images/workshop/hero.jpg'), site.url).href,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.street,
+    addressLocality: site.city,
+    addressRegion: site.region,
+    postalCode: site.postalCode,
+    addressCountry: 'US',
+  },
+  areaServed: site.areaServed.map((name) => ({ '@type': 'City', name })),
+  parentOrganization: { '@type': 'Organization', name: 'Graze Craze Okemos', url: site.grazeCrazeUrl },
+  sameAs: Object.values(site.social),
+};
+const jsonLd = [business, ...schema];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta name="theme-color" content="#1F4A38" />
+  <meta property="og:type" content={type} />
+  <meta property="og:site_name" content="The Board Experience" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  {jsonLd.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header />
+  <main id="main"><slot /></main>
+  <Footer />
+</body>
+</html>

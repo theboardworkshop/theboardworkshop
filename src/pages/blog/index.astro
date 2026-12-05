@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { img } from '../../lib/img';
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<Base
+  title="Team Building Ideas and Resources | The Board Workshop"
+  description="Team building ideas, communication tips and leadership activities for Lansing and Mid-Michigan teams, from the facilitators of The Board Experience."
+>
+  <section class="section section--sage center">
+    <div class="container narrow">
+      <span class="eyebrow">Blog</span>
+      <h1>Team Building Ideas for <em>Mid-Michigan Teams</em></h1>
+      <p class="lede">Practical ideas for better communication, stronger leadership and team building that actually sticks.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid grid-3">
+      {posts.map((p) => (
+        <article class="card post">
+          <a href={`/blog/${p.id}`}>
+            <img src={img(p.data.image)} alt={p.data.imageAlt} loading="lazy" width="480" height="360" />
+          </a>
+          <div class="card__body">
+            <h2><a href={`/blog/${p.id}`}>{p.data.title}</a></h2>
+            <p>{p.data.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .post h2 { font-size: 1.25rem; margin-bottom: .5rem; }
+  .post h2 a { color: var(--forest); text-decoration: none; }
+  .post h2 a:hover { color: var(--herb); }
+  .post p { font-size: .95rem; }
+</style>

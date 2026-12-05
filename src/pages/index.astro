@@ -1,0 +1,229 @@
+---
+import Base from '../layouts/Base.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Faq from '../components/Faq.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
+import { site, faqs } from '../data/site';
+import { img } from '../lib/img';
+
+const included = [
+  { title: 'Two Hours, Fully Facilitated', text: 'A 2-hour workshop led by a professional facilitator, focused on teamwork, communication and leadership.', image: '/images/workshop/duration-focus.jpeg', alt: 'Facilitator guiding a team during a charcuterie challenge' },
+  { title: 'Three Guided Challenges', text: 'Small teams complete three hands-on charcuterie challenges.', image: '/images/workshop/three-challenges.jpg', alt: 'Team building a charcuterie board during a timed challenge' },
+  { title: 'All-Inclusive Materials and Setup', text: 'All ingredients, materials, setup, facilitation, cleanup and guided reflection.', image: '/images/workshop/materials-setup.jpg', alt: 'Participant enjoying a finished charcuterie creation' },
+  { title: 'We Come to You', text: 'A turnkey experience hosted at your office, conference room or event space.', image: '/images/workshop/flexible-location.jpeg', alt: 'Workshop set up in a corporate conference room' },
+  { title: 'Guided Team Development', text: 'Facilitated reflection connects each challenge to how your team works.', image: '/images/workshop/guided-training.jpg', alt: 'Facilitator leading a reflection discussion' },
+  { title: 'Boards Your Team Keeps', text: 'Every board your team builds is yours. Perfect for a team lunch or networking afterward.', image: '/images/workshop/boards-to-keep.jpeg', alt: 'Finished charcuterie boards ready to share' },
+];
+
+const audiences = [
+  'Corporate departments', 'HR and people teams', 'Leadership groups', 'Medical and clinical staff',
+  'Small local businesses', 'Nonprofit organizations', 'Government and municipal teams', 'Schools',
+];
+
+const learn = [
+  { title: 'Skill Development and Team Learning', text: 'Participants learn charcuterie artistry while uncovering lessons in collaboration, adaptability, creativity and soft skills that extend far beyond the board.', icon: '/images/workshop/icon-skills.png' },
+  { title: 'Team Transformation and Outcomes', text: 'Teams leave energized, connected and ready to communicate more effectively.', icon: '/images/workshop/icon-outcomes.png' },
+  { title: 'Investment', text: 'Workshops range from $1,750 to $2,500 for groups of 12 to 20. Custom pricing and larger groups are available.', icon: '/images/workshop/icon-investment.png' },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'The Board Experience Team Building Workshop',
+    serviceType: 'Corporate team building workshop',
+    provider: { '@id': `${site.url}/#business` },
+    areaServed: site.areaServed.map((name) => ({ '@type': 'City', name })),
+    description: 'A 2-hour facilitated team building workshop where small teams complete three hands-on charcuterie challenges that build communication, collaboration and leadership.',
+    offers: { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: 1750, highPrice: 2500 },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base
+  title="Team Building Workshop in Lansing, MI | The Board Experience"
+  description="A 2-hour team building workshop that uses charcuterie to build communication and leadership skills. Held at your location in Lansing, Okemos and East Lansing. Get a quote."
+  schema={schema}
+>
+  <section class="hero" style={`--hero:url('${img('/images/workshop/hero.jpg')}')`}>
+    <div class="container hero__inner">
+      <span class="eyebrow">Communication, Leadership and Team Building Workshop</span>
+      <h1>Corporate Team Building in Lansing, <em>Built Around the Board</em></h1>
+      <p class="hero__sub">The Board Experience is a 2-hour, professionally facilitated team building workshop by Graze Craze in Okemos, serving Lansing, East Lansing and Mid-Michigan. Small teams solve hands-on charcuterie challenges that build communication, trust and leadership.</p>
+      <div class="hero__ctas">
+        <a href="#quote" class="btn btn--coral">Plan a Workshop for Your Team</a>
+        <a href="#included" class="btn btn--ghost">See What's Included</a>
+      </div>
+      <ul class="hero__facts">
+        <li><strong>2 hours</strong> facilitated</li>
+        <li><strong>12 to 20</strong> people, larger available</li>
+        <li><strong>$1,750 to $2,500</strong> all-inclusive</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section center">
+    <div class="container narrow">
+      <span class="eyebrow">About the Workshop</span>
+      <h2>A team building workshop that feels nothing like a team building workshop</h2>
+      <p class="lede">The Board Experience is a creative, interactive team building workshop developed by Graze Craze Charcuterie Boards and Boxes in Mid-Michigan. Book it on its own or as an add-on to other training.</p>
+      <p class="lede">Our professional facilitators lead groups through engaging activities that strengthen communication, collaboration and leadership skills.</p>
+    </div>
+  </section>
+
+  <section class="section section--sage">
+    <div class="container grid grid-2">
+      <img src={img('/images/workshop/about-workshop.jpg')} alt="Coworkers collaborating on a charcuterie challenge during The Board Experience" class="photo" loading="lazy" width="640" height="720" />
+      <div>
+        <span class="eyebrow">How It Works</span>
+        <h2>A Hands-On Team Building Workshop <em>That Brings People Together</em></h2>
+        <p class="big">No trust falls. No awkward icebreakers.</p>
+        <p>Your team splits into small groups to complete three structured challenges using charcuterie. A facilitator guides reflection after each one, so lessons about communication and leadership carry back to work.</p>
+        <p>We serve corporate teams, HR departments, nonprofits, schools, medical groups and organizations across Mid-Michigan.</p>
+        <a href="/blog/what-to-expect-at-the-board-experience-workshop">What to expect at the workshop →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="included">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">What's Included</span>
+        <h2>Every workshop includes</h2>
+      </div>
+      <div class="grid grid-3 included">
+        {included.map((c) => (
+          <article class="card">
+            <img src={img(c.image)} alt={c.alt} loading="lazy" width="480" height="360" />
+            <div class="card__body"><h3>{c.title}</h3><p>{c.text}</p></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--green">
+    <div class="container grid grid-2">
+      <div>
+        <span class="eyebrow">Built for Modern Teams</span>
+        <h2>Who books The Board Experience</h2>
+        <ul class="checks">
+          {audiences.map((a) => <li>{a}</li>)}
+        </ul>
+        <p class="areas">Proudly serving Lansing, Okemos, East Lansing, Holt, Haslett, Grand Ledge, DeWitt, Mason, Charlotte, Jackson and greater Mid-Michigan.</p>
+      </div>
+      <img src={img('/images/workshop/board-experience-sign.jpg')} alt="The Board Experience sign and workshop materials" class="photo" loading="lazy" width="640" height="640" />
+    </div>
+  </section>
+
+  <section class="section section--sage" id="quote">
+    <div class="container grid grid-2 quote">
+      <div>
+        <span class="eyebrow">Get a Quote</span>
+        <h2>Ready to Bring Your <em>Team Together?</em></h2>
+        <p>Tell us about your group and goals, and we'll help you plan a workshop that fits.</p>
+        <p>Flexible group sizes, straightforward pricing and an engaging format that blends education, leadership and fun.</p>
+        <p class="muted">Available outside Mid-Michigan. A travel fee may apply.</p>
+        <p>Prefer to talk? Call <a href={site.phoneHref}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </div>
+      <QuoteForm />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">What Participants Learn</span>
+        <h2>Skills that last beyond the board</h2>
+      </div>
+      <div class="grid grid-3 learn">
+        {learn.map((l) => (
+          <div class="learn__item">
+            <img src={img(l.icon)} alt="" width="72" height="72" loading="lazy" />
+            <h3>{l.title}</h3>
+            <p>{l.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sage">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">See It in Action</span>
+        <h2>The Board Experience by Graze Craze Charcuterie</h2>
+        <p class="lede">Watch the workshop come to life.</p>
+      </div>
+      <div class="video">
+        <iframe src={`https://www.youtube-nocookie.com/embed/${site.youtubeId}`} title="The Board Experience team building workshop video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">Recent Workshops</span>
+        <h2>Photos from the room</h2>
+      </div>
+      <div class="grid gallery">
+        <img src={img('/images/workshop/board-team.jpeg')} alt="Team gathered around a charcuterie board during a workshop" class="photo" loading="lazy" width="480" height="360" />
+        <PhotoSlot label="Workshop photo 2" />
+        <PhotoSlot label="Workshop photo 3" />
+        <PhotoSlot label="Workshop photo 4" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sage center" id="faq">
+    <div class="container">
+      <span class="eyebrow">FAQ</span>
+      <h2>Frequently Asked Questions</h2>
+      <Faq />
+    </div>
+  </section>
+
+  <section class="section" id="grant-toolkit">
+    <div class="container grid grid-2">
+      <div>
+        <span class="eyebrow">For Nonprofits</span>
+        <h2>Free Grant Funding Toolkit</h2>
+        <p>Nonprofits can often fund The Board Experience through grants. We created a free toolkit to help you make the case and apply.</p>
+      </div>
+      <iframe class="gform" src={site.grantToolkitForm} title="Get the Grant Funding Toolkit for Nonprofits" loading="lazy">Loading…</iframe>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; color: var(--cream); background: linear-gradient(90deg, rgba(19,38,29,.92) 0%, rgba(19,38,29,.72) 55%, rgba(19,38,29,.35) 100%), var(--hero) center / cover no-repeat; }
+  .hero__inner { padding-block: clamp(5rem, 12vw, 9rem); max-width: var(--max); }
+  .hero .eyebrow { color: #9FD3B4; }
+  .hero h1 { color: var(--cream); max-width: 16ch; }
+  .hero__sub { font-size: 1.2rem; max-width: 56ch; color: #e6eee9; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0 2.5rem; }
+  .hero__facts { display: flex; flex-wrap: wrap; gap: .75rem 2rem; list-style: none; padding: 0; margin: 0; color: #cfe0d6; font-size: .98rem; }
+  .hero__facts strong { color: var(--cream); }
+  .big { font-family: var(--display); font-size: 1.4rem; font-style: italic; color: var(--green); }
+  .included { margin-top: 2.5rem; }
+  .checks { list-style: none; padding: 0; columns: 2; column-gap: 2rem; margin: 1.5rem 0; }
+  .checks li { padding-left: 1.6rem; position: relative; margin-bottom: .6rem; break-inside: avoid; }
+  .checks li::before { content: ''; position: absolute; left: 0; top: .55em; width: .65rem; height: .65rem; border-radius: 50%; background: var(--coral); }
+  .areas { color: #c4d6cb; font-size: .98rem; }
+  @media (max-width: 520px) { .checks { columns: 1; } }
+  .quote { align-items: start; }
+  .learn { margin-top: 2.5rem; }
+  .learn__item { background: var(--sage); border-radius: var(--radius); padding: 2rem; }
+  .learn__item img { width: 64px; height: 64px; object-fit: contain; margin-bottom: 1rem; }
+  .learn__item p { color: var(--stone); margin: 0; }
+  .video { margin: 2rem auto 0; max-width: 960px; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--forest); }
+  .video iframe { width: 100%; height: 100%; border: 0; }
+  .gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-top: 2rem; }
+  .gallery .photo { aspect-ratio: 4 / 3; }
+  .gform { width: 100%; height: 620px; border: 0; border-radius: var(--radius); background: var(--white); }
+</style>

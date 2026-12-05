@@ -1,0 +1,52 @@
+---
+import { site, nav } from '../data/site';
+import { img } from '../lib/img';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container cols">
+    <div>
+      <a href={site.grazeCrazeUrl} rel="noopener" aria-label="Graze Craze Okemos">
+        <img src={img('/images/brand/graze-craze-logo-white.png')} alt="Graze Craze Charcuterie Boards and Boxes" width="220" height="55" class="logo" />
+      </a>
+      <p class="tag">The Board Experience is a corporate team building workshop by Graze Craze Okemos, serving Lansing, East Lansing and Mid-Michigan.</p>
+    </div>
+    <nav aria-label="Footer">
+      <h2>Explore</h2>
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href="/contact">Get a Quote</a></li>
+        <li><a href="/privacy-policy">Privacy Policy</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Contact</h2>
+      <address>
+        {site.street}<br />{site.city}, {site.region} {site.postalCode}<br />
+        <a href={`mailto:${site.email}`}>{site.email}</a><br />
+        <a href={site.phoneHref}>{site.phone}</a>
+      </address>
+      <ul class="social">
+        <li><a href={site.social.facebook} rel="noopener">Facebook</a></li>
+        <li><a href={site.social.instagram} rel="noopener">Instagram</a></li>
+        <li><a href={site.social.linkedin} rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container legal">© {year} {site.legalName}</div>
+</footer>
+
+<style>
+  .site-footer { background: var(--forest); color: #d9e5dd; padding: 4rem 0 2rem; font-size: .98rem; }
+  .cols { display: grid; gap: 2.5rem; grid-template-columns: 1.6fr 1fr 1fr; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+  .logo { width: 220px; height: auto; margin-bottom: 1rem; }
+  .tag { max-width: 38ch; color: #b8c9be; }
+  h2 { font-family: var(--body); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #9FD3B4; margin-bottom: 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+  a { color: var(--cream); text-decoration: none; }
+  a:hover { color: var(--coral); }
+  address { font-style: normal; line-height: 1.8; margin-bottom: 1rem; }
+  .social { display: flex; gap: 1rem; }
+  .legal { border-top: 1px solid rgba(255,255,255,.12); margin-top: 3rem; padding-top: 1.5rem; font-size: .85rem; color: #8fa597; }
+</style>

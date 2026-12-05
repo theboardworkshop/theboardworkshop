@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import { facilitators, site } from '../data/site';
+import { img } from '../lib/img';
+
+const schema = facilitators.map((f) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: f.name,
+  honorificSuffix: f.credentials || undefined,
+  jobTitle: f.jobTitle,
+  image: new URL(img(f.image), site.url).href,
+  worksFor: { '@id': `${site.url}/#business` },
+  address: { '@type': 'PostalAddress', addressLocality: 'Lansing', addressRegion: 'MI' },
+}));
+---
+<Base
+  title="Leadership and Communication Facilitators | Lansing, MI"
+  description="Meet the Lansing-area leadership coaches who facilitate The Board Experience team building workshop: Lisa Fisher, Alissa Parks (MPA, SHRM-SCP) and Tom Hamp."
+  schema={schema}
+>
+  <section class="section section--sage center">
+    <div class="container narrow">
+      <span class="eyebrow">Meet Your Facilitators</span>
+      <h1>Meet the Leadership Coaches <em>Behind the Board</em></h1>
+      <p class="lede">Every Board Experience is led by a professional facilitator from the Lansing area with deep experience in leadership training, HR and team development. They turn a hands-on activity into lasting lessons about communication and collaboration.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container people">
+      {facilitators.map((f, i) => (
+        <article class:list={['person', { flip: i % 2 }]} id={f.slug}>
+          <img src={img(f.image)} alt={`${f.name}, team building facilitator`} class="photo" loading={i ? 'lazy' : 'eager'} width="420" height="500" />
+          <div>
+            <h2>{f.name}{f.credentials && <span class="cred">, {f.credentials}</span>}</h2>
+            <p class="role">{f.jobTitle}</p>
+            {f.bio.map((p) => <p>{p}</p>)}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--green center">
+    <div class="container narrow">
+      <h2>Bring a facilitator to your team</h2>
+      <p>Workshops are held at your location across Lansing, Okemos, East Lansing and Mid-Michigan.</p>
+      <a href="/contact" class="btn btn--coral">Get a Quote</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .people { display: grid; gap: clamp(3rem, 7vw, 5rem); }
+  .person { display: grid; grid-template-columns: 340px 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+  .person.flip { grid-template-columns: 1fr 340px; }
+  .person.flip img { order: 2; }
+  .person img { aspect-ratio: 5 / 6; }
+  .cred { font-weight: 400; font-size: .7em; color: var(--stone); }
+  .role { color: var(--herb); font-weight: 700; font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; }
+  @media (max-width: 760px) {
+    .person, .person.flip { grid-template-columns: 1fr; }
+    .person.flip img { order: 0; }
+    .person img { max-width: 340px; }
+  }
+</style>

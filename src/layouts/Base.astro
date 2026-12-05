@@ -16,7 +16,7 @@ interface Props {
   schema?: object[];
   noindex?: boolean;
 }
-const { title, description, image = '/images/workshop/hero.jpg', type = 'website', schema = [], noindex = false } = Astro.props;
+const { title, description, image = '/images/brand/og-default.jpg', type = 'website', schema = [], noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', site.url).href;
 const ogImage = new URL(img(image), site.url).href;
 
@@ -57,7 +57,7 @@ const jsonLd = [business, ...schema];
   {noindex && <meta name="robots" content="noindex" />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
-  <meta name="theme-color" content="#1F4A38" />
+  <meta name="theme-color" content="#194A55" />
   <meta property="og:type" content={type} />
   <meta property="og:site_name" content="The Board Experience" />
   <meta property="og:title" content={title} />

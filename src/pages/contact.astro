@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import QuoteForm from '../components/QuoteForm.astro';
+import Testimonials from '../components/Testimonials.astro';
 import { site } from '../data/site';
 ---
 <Base
@@ -16,7 +17,7 @@ import { site } from '../data/site';
         <ul class="facts">
           <li><strong>Length:</strong> 2 hours, professionally facilitated</li>
           <li><strong>Group size:</strong> 12 to 20 is ideal, larger groups available</li>
-          <li><strong>Price:</strong> $1,750 to $2,500, all-inclusive</li>
+          <li><strong>Price:</strong> $1,750 to $2,500, all-inclusive and customized to your group size</li>
           <li><strong>Location:</strong> Your office or event space in Mid-Michigan. Travel available, fee may apply.</li>
         </ul>
         <p>
@@ -26,6 +27,12 @@ import { site } from '../data/site';
         </p>
       </div>
       <QuoteForm />
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2 class="center">What participants say</h2>
+      <Testimonials limit={4} />
     </div>
   </section>
 </Base>

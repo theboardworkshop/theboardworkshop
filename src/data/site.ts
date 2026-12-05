@@ -54,7 +54,7 @@ export const faqs = [
   },
   {
     q: 'How much does it cost?',
-    a: 'Most workshops fall between $1,750 and $2,500 for groups of 12 to 20 participants. Pricing includes your certified professional facilitator, all charcuterie ingredients, hands-on board building, the boards your team keeps, and setup and cleanup. Custom pricing is available for larger groups.',
+    a: 'Most workshops fall between $1,750 and $2,500 for groups of 12 to 20 participants. Pricing includes your certified professional facilitator, all charcuterie ingredients, hands-on board building, the boards your team keeps, and setup and cleanup. Pricing is customized to your group size, and larger groups are welcome.',
   },
   {
     q: 'Do you accommodate dietary needs?',
@@ -76,7 +76,7 @@ export const facilitators = [
     credentials: '',
     slug: 'lisa-fisher',
     image: '/images/facilitators/lisa-fisher.png',
-    jobTitle: 'Team Building Facilitator, HR Consultant',
+    jobTitle: 'Lead Facilitator, HR Consultant',
     bio: [
       "Lisa earned her bachelor's degree in social sciences with minors in psychology and sociology and a concentration in human resources. She has worked extensively as a recruiter and HR consultant, helping organizations build stronger teams and improve workplace communication.",
       'Lisa brings energy, warmth and real-world insight to her workshops, helping teams strengthen trust, reduce burnout and collaborate more effectively. Her clients include educators, small businesses, healthcare teams and nonprofits.',
@@ -106,4 +106,22 @@ export const facilitators = [
       'He helps organizations unlock their full potential with tailored coaching that drives growth, improves productivity and gets results.',
     ],
   },
+];
+
+// From Lindsey's post-event survey and "Don't Take Our Word For It" sheet.
+// Unattributed on purpose: participants' names were not collected for publication.
+// No Review schema: Google ignores self-serving reviews on a business's own site.
+export const stats = [
+  { value: '97.6%', label: 'rated the experience Excellent or Good' },
+  { value: '100%', label: 'would recommend The Board Experience to other teams' },
+];
+
+export const testimonials = [
+  { quote: 'This was just a unique way to talk about team building and helped us think about teamwork from a variety of different angles. We were able to play into the strengths of the people on our teams.', who: 'Nonprofit staff participant', featured: true },
+  { quote: 'Totally different way of incorporating team building and communication about trust.', who: 'Workshop participant' },
+  { quote: 'Tapping into our creativity muscles and building a plan together. And of course being able to eat charcuterie!', who: 'Workshop participant' },
+  { quote: "Working with those I don't normally get to work with every day.", who: 'Nonprofit staff participant' },
+  { quote: 'The blindfold activity showed our differences in communication very well.', who: 'Nonprofit staff participant' },
+  { quote: 'Unique way for people to work with others they wouldn’t normally work with. Learning the learning styles of others.', who: 'Nonprofit staff participant' },
+  { quote: 'Team building + food = win.', who: 'Workshop participant' },
 ];

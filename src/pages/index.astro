@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import Faq from '../components/Faq.astro';
+import Testimonials from '../components/Testimonials.astro';
 import { site, faqs } from '../data/site';
 import { img } from '../lib/img';
 
@@ -22,7 +23,7 @@ const audiences = [
 const learn = [
   { title: 'Skill Development and Team Learning', text: 'Participants learn charcuterie artistry while uncovering lessons in collaboration, adaptability, creativity and soft skills that extend far beyond the board.', icon: '/images/workshop/icon-skills.png' },
   { title: 'Team Transformation and Outcomes', text: 'Teams leave energized, connected and ready to communicate more effectively.', icon: '/images/workshop/icon-outcomes.png' },
-  { title: 'Investment', text: 'Workshops range from $1,750 to $2,500 for groups of 12 to 20. Custom pricing and larger groups are available.', icon: '/images/workshop/icon-investment.png' },
+  { title: 'Investment', text: 'Workshops range from $1,750 to $2,500 for groups of 12 to 20, customized to your group size. Larger groups are welcome.', icon: '/images/workshop/icon-investment.png' },
 ];
 
 const gallery = [
@@ -72,7 +73,7 @@ const schema = [
       <ul class="hero__facts">
         <li><strong>2 hours</strong> facilitated</li>
         <li><strong>12 to 20</strong> people, larger available</li>
-        <li><strong>$1,750 to $2,500</strong> all-inclusive</li>
+        <li><strong>$1,750 to $2,500</strong> all-inclusive, sized to your group</li>
       </ul>
     </div>
   </section>
@@ -163,7 +164,18 @@ const schema = [
     </div>
   </section>
 
-  <section class="section section--sage">
+  <section class="section section--sage" id="reviews">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">What Teams Say</span>
+        <h2>Don't just take <em>our word for it</em></h2>
+        <p class="lede">Real feedback from real participants.</p>
+      </div>
+      <Testimonials />
+    </div>
+  </section>
+
+  <section class="section">
     <div class="container">
       <div class="center">
         <span class="eyebrow">See It in Action</span>
@@ -176,7 +188,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--sage">
     <div class="container">
       <div class="center">
         <span class="eyebrow">Recent Workshops</span>
@@ -190,7 +202,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="section section--sage center" id="faq">
+  <section class="section center" id="faq">
     <div class="container">
       <span class="eyebrow">FAQ</span>
       <h2>Frequently Asked Questions</h2>
@@ -198,7 +210,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="section" id="grant-toolkit">
+  <section class="section section--sage" id="grant-toolkit">
     <div class="container grid grid-2">
       <div>
         <span class="eyebrow">For Nonprofits</span>
@@ -211,13 +223,13 @@ const schema = [
 </Base>
 
 <style>
-  .hero { position: relative; color: var(--cream); background: linear-gradient(90deg, rgba(19,38,29,.92) 0%, rgba(19,38,29,.72) 55%, rgba(19,38,29,.35) 100%), var(--hero) center / cover no-repeat; }
+  .hero { position: relative; color: var(--cream); background: linear-gradient(90deg, rgba(15,43,50,.92) 0%, rgba(15,43,50,.72) 55%, rgba(15,43,50,.35) 100%), var(--hero) center / cover no-repeat; }
   .hero { overflow: hidden; isolation: isolate; }
   .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-  .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(19,38,29,.92) 0%, rgba(19,38,29,.75) 55%, rgba(19,38,29,.45) 100%); }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(15,43,50,.92) 0%, rgba(15,43,50,.75) 55%, rgba(15,43,50,.45) 100%); }
   @media (prefers-reduced-motion: reduce) { .hero__video { display: none; } }
   .hero__inner { position: relative; padding-block: clamp(5rem, 12vw, 9rem); max-width: var(--max); }
-  .hero .eyebrow { color: #9FD3B4; }
+  .hero .eyebrow { color: #9ED9B5; }
   .hero h1 { color: var(--cream); max-width: 16ch; }
   .hero__sub { font-size: 1.2rem; max-width: 56ch; color: #e6eee9; }
   .hero__ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0 2.5rem; }

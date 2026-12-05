@@ -1,0 +1,40 @@
+---
+import { stats, testimonials } from '../data/site';
+interface Props { limit?: number }
+const { limit = testimonials.length } = Astro.props;
+const [featured, ...rest] = testimonials;
+const list = rest.slice(0, Math.max(0, limit - 1));
+---
+<div class="t">
+  <div class="stats">
+    {stats.map((s) => <div class="stat"><strong>{s.value}</strong><span>{s.label}</span></div>)}
+  </div>
+  <figure class="featured">
+    <blockquote>“{featured.quote}”</blockquote>
+    <figcaption>{featured.who}</figcaption>
+  </figure>
+  <div class="grid">
+    {list.map((t) => (
+      <figure class="card">
+        <blockquote>“{t.quote}”</blockquote>
+        <figcaption>{t.who}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <p class="src">From post-event surveys of Board Experience participants, presented by Lisa Fisher in partnership with Graze Craze Charcuterie.</p>
+</div>
+
+<style>
+  .t { display: grid; gap: 2rem; margin-top: 2rem; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; max-width: 640px; margin-inline: auto; width: 100%; }
+  .stat { background: var(--white); border-radius: var(--radius); padding: 1.4rem; text-align: center; }
+  .stat strong { display: block; font-family: var(--display); font-size: 2.6rem; color: var(--green); line-height: 1; margin-bottom: .4rem; }
+  .stat span { color: var(--stone); font-size: .95rem; }
+  .featured { margin: 0 auto; max-width: 860px; text-align: center; }
+  .featured blockquote { font-family: var(--display); font-style: italic; font-size: clamp(1.35rem, 2.6vw, 1.85rem); line-height: 1.35; margin: 0 0 .75rem; color: var(--forest); }
+  figcaption { color: var(--herb); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
+  .card { margin: 0; background: var(--white); border-radius: var(--radius); padding: 1.5rem; border-top: 4px solid var(--coral); text-align: left; }
+  .card blockquote { margin: 0 0 1rem; font-size: 1.05rem; }
+  .src { text-align: center; color: var(--stone); font-size: .9rem; margin: 0; }
+</style>

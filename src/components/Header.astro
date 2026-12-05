@@ -7,7 +7,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <header class="site-header">
   <div class="container bar">
     <a href="/" class="brand" aria-label="The Board Experience home">
-      <img src="/images/brand/board-experience-logo.png" alt="The Board Experience" width="83" height="64" />
+      <img src="/images/brand/board-experience-wordmark.png" alt="The Board Experience" width="109" height="58" />
       <span class="by">by Graze Craze<br />Okemos, MI</span>
     </a>
     <input type="checkbox" id="menu-toggle" class="sr-only" />
@@ -23,9 +23,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
 <style>
   .site-header { position: sticky; top: 0; z-index: 50; background: rgba(250,246,238,.94); backdrop-filter: blur(8px); border-bottom: 1px solid #e6e0d3; }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 84px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 88px; }
   .brand { display: flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--forest); }
-  .brand img { height: 64px; width: auto; }
+  .brand img { height: 58px; width: auto; }
   .by { font-size: .78rem; line-height: 1.3; color: var(--stone); padding-left: .9rem; border-left: 1px solid #d8d1c2; white-space: nowrap; }
   nav { display: flex; align-items: center; gap: 1.75rem; }
   nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
@@ -37,7 +37,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     .by { display: none; }
     .menu-btn { display: grid; gap: 5px; cursor: pointer; padding: .5rem; }
     .menu-btn span { width: 24px; height: 2px; background: var(--forest); display: block; }
-    nav { display: none; position: absolute; top: 84px; left: 0; right: 0; background: var(--cream); flex-direction: column; align-items: stretch; padding: 1rem 1.25rem 1.5rem; border-bottom: 1px solid #e6e0d3; }
+    nav { display: none; position: absolute; top: 88px; left: 0; right: 0; background: var(--cream); flex-direction: column; align-items: stretch; padding: 1rem 1.25rem 1.5rem; border-bottom: 1px solid #e6e0d3; }
     nav ul { flex-direction: column; gap: .25rem; }
     nav ul a { display: block; padding: .6rem 0; font-size: 1.1rem; }
     #menu-toggle:checked ~ nav { display: flex; }

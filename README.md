@@ -19,3 +19,4 @@ Until `fetch-images` runs, pages load images straight from Square's CDN.
 
 ## Deploys
 Netlify (free plan) only builds commits authored by the theboardworkshop GitHub account. In this repo, set: git config user.email theboardworkshop@fauvedigital.com
+Netlify also checks who pushed: a push made with eschapman's GitHub login is blocked even if the commit is authored as theboardworkshop.

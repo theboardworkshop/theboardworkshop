@@ -1,0 +1,68 @@
+---
+import { stats } from '../data/site';
+interface Props { variant?: 'band' | 'cards' }
+const { variant = 'cards' } = Astro.props;
+const parsed = stats.map((s) => {
+  const m = s.value.match(/^([\d.]+)(.*)$/);
+  const num = m ? m[1] : '';
+  return { ...s, num, dec: num.includes('.') ? num.split('.')[1].length : 0, suffix: m ? m[2] : '' };
+});
+---
+<div class:list={['stats', `stats--${variant}`]}>
+  {parsed.map((s) => (
+    <div class="stat">
+      <strong data-count={s.num} data-decimals={s.dec} data-suffix={s.suffix}>{s.value}</strong>
+      <span>{s.label}</span>
+    </div>
+  ))}
+</div>
+
+<style>
+  .stat strong { display: block; font-family: var(--display); color: var(--green); line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
+  .stat span { color: var(--stone); text-wrap: balance; }
+
+  .stats--cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; max-width: 640px; margin-inline: auto; width: 100%; }
+  .stats--cards .stat { background: var(--white); border-radius: var(--radius); padding: 1.4rem; text-align: center; }
+  .stats--cards strong { font-size: 2.6rem; margin-bottom: .4rem; }
+  .stats--cards span { font-size: .95rem; }
+
+  .stats--band { display: grid; grid-template-columns: 1fr 1fr; }
+  .stats--band .stat { padding: .25rem clamp(1.25rem, 4vw, 3rem); text-align: center; }
+  .stats--band .stat + .stat { border-left: 1px solid rgba(15,43,50,.14); }
+  .stats--band strong { font-size: clamp(3rem, 7vw, 4.75rem); font-weight: 400; letter-spacing: -.02em; margin-bottom: .55rem; }
+  .stats--band span { display: block; max-width: 24ch; margin-inline: auto; font-size: 1rem; line-height: 1.45; }
+  @media (max-width: 560px) {
+    .stats--band { grid-template-columns: 1fr; }
+    .stats--band .stat { padding: 1.25rem 0; }
+    .stats--band .stat + .stat { border-left: 0; border-top: 1px solid rgba(15,43,50,.14); }
+  }
+</style>
+
+<script>
+  const els = document.querySelectorAll<HTMLElement>('[data-count]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (els.length && !reduce && 'IntersectionObserver' in window) {
+    const fmt = (el: HTMLElement, v: number) => v.toFixed(parseInt(el.dataset.decimals || '0', 10)) + (el.dataset.suffix || '');
+    const run = (el: HTMLElement) => {
+      const end = parseFloat(el.dataset.count || '0');
+      const t0 = performance.now();
+      const dur = 1600;
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - t0) / dur);
+        el.textContent = fmt(el, end * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { io.unobserve(en.target); run(en.target as HTMLElement); }
+      });
+    }, { threshold: 0.6 });
+    els.forEach((el) => {
+      el.setAttribute('aria-label', el.textContent || '');
+      el.textContent = fmt(el, 0);
+      io.observe(el);
+    });
+  }
+</script>

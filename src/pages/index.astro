@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import Faq from '../components/Faq.astro';
 import Testimonials from '../components/Testimonials.astro';
+import StatBand from '../components/StatBand.astro';
 import { site, faqs } from '../data/site';
 import { img } from '../lib/img';
 
@@ -75,6 +76,14 @@ const schema = [
         <div><dt>Group size</dt><dd><strong>12&ndash;20</strong><em>people, larger groups welcome</em></dd></div>
         <div><dt>Investment</dt><dd><strong>$1,750&ndash;2,500</strong><em>all-inclusive, sized to your group</em></dd></div>
       </dl>
+    </div>
+  </section>
+
+  <section class="proof" aria-label="Participant survey results">
+    <div class="container">
+      <p class="proof__kicker">From post-event participant surveys</p>
+      <StatBand variant="band" />
+      <p class="proof__link"><a href="#reviews">Read what teams say</a></p>
     </div>
   </section>
 
@@ -172,7 +181,7 @@ const schema = [
         <h2>Don't just take <em>our word for it</em></h2>
         <p class="lede">Real feedback from real participants.</p>
       </div>
-      <Testimonials />
+      <Testimonials showStats={false} />
     </div>
   </section>
 
@@ -224,6 +233,10 @@ const schema = [
 </Base>
 
 <style>
+  .proof { background: var(--cream); padding-block: clamp(2.75rem, 6vw, 4rem); border-bottom: 1px solid rgba(15,43,50,.1); }
+  .proof__kicker { text-align: center; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--herb); margin: 0 0 1.75rem; }
+  .proof__link { text-align: center; margin: 1.75rem 0 0; font-family: var(--display); font-style: italic; font-size: 1.05rem; }
+  .proof__link a::after { content: ' \2192'; font-style: normal; }
   .hero { position: relative; color: var(--cream); background: linear-gradient(90deg, rgba(15,43,50,.92) 0%, rgba(15,43,50,.72) 55%, rgba(15,43,50,.35) 100%), var(--hero) center / cover no-repeat; }
   .hero { overflow: hidden; isolation: isolate; }
   .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }

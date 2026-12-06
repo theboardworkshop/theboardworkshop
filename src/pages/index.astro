@@ -71,19 +71,22 @@ const schema = [
         <a href="#quote" class="btn btn--coral">Plan a Workshop for Your Team</a>
         <a href="#included" class="btn btn--ghost">See What's Included</a>
       </div>
-      <dl class="hero__facts">
+      <div class="hero__proof">
+        <StatBand variant="hero" />
+        <p class="hero__proof-src">From post-event participant surveys &middot; <a href="#reviews">Read what teams say</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="glance" aria-label="The workshop at a glance">
+    <div class="container">
+      <p class="glance__kicker">The workshop at a glance</p>
+      <dl class="facts">
         <div><dt>Duration</dt><dd><strong>2 hours</strong><em>professionally facilitated</em></dd></div>
         <div><dt>Group size</dt><dd><strong>12&ndash;20</strong><em>people, larger groups welcome</em></dd></div>
         <div><dt>Investment</dt><dd><strong>$1,750&ndash;2,500</strong><em>all-inclusive, sized to your group</em></dd></div>
       </dl>
-    </div>
-  </section>
-
-  <section class="proof" aria-label="Participant survey results">
-    <div class="container">
-      <p class="proof__kicker">From post-event participant surveys</p>
-      <StatBand variant="band" />
-      <p class="proof__link"><a href="#reviews">Read what teams say</a></p>
+      <p class="glance__link"><a href="#quote">Plan a workshop for your team</a></p>
     </div>
   </section>
 
@@ -233,10 +236,22 @@ const schema = [
 </Base>
 
 <style>
-  .proof { background: var(--cream); padding-block: clamp(2.75rem, 6vw, 4rem); border-bottom: 1px solid rgba(15,43,50,.1); }
-  .proof__kicker { text-align: center; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--herb); margin: 0 0 1.75rem; }
-  .proof__link { text-align: center; margin: 1.75rem 0 0; font-family: var(--display); font-style: italic; font-size: 1.05rem; }
-  .proof__link a::after { content: ' \2192'; font-style: normal; }
+  .glance { background: var(--cream); padding-block: clamp(2.75rem, 6vw, 4rem); border-bottom: 1px solid rgba(15,43,50,.1); }
+  .glance__kicker { text-align: center; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--herb); margin: 0 0 1.75rem; }
+  .glance__link { text-align: center; margin: 1.75rem 0 0; font-family: var(--display); font-style: italic; font-size: 1.05rem; }
+  .glance__link a::after { content: ' \2192'; font-style: normal; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 auto; max-width: 960px; text-align: center; }
+  .facts > div { padding: .25rem clamp(1rem, 3vw, 2.5rem); }
+  .facts > div + div { border-left: 1px solid rgba(15,43,50,.14); }
+  .facts dt { font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--herb); margin-bottom: .5rem; }
+  .facts dd { margin: 0; }
+  .facts strong { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.05; white-space: nowrap; letter-spacing: -.01em; color: var(--green); font-variant-numeric: lining-nums; }
+  .facts em { display: block; font-family: var(--display); font-style: italic; font-size: 1rem; color: var(--stone); margin-top: .4rem; }
+  @media (max-width: 720px) {
+    .facts { grid-template-columns: 1fr; }
+    .facts > div { padding: 1.1rem 0; }
+    .facts > div + div { border-left: 0; border-top: 1px solid rgba(15,43,50,.14); }
+  }
   .hero { position: relative; color: var(--cream); background: linear-gradient(90deg, rgba(15,43,50,.92) 0%, rgba(15,43,50,.72) 55%, rgba(15,43,50,.35) 100%), var(--hero) center / cover no-repeat; }
   .hero { overflow: hidden; isolation: isolate; }
   .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
@@ -247,18 +262,9 @@ const schema = [
   .hero h1 { color: var(--cream); max-width: 16ch; }
   .hero__sub { font-size: 1.2rem; max-width: 56ch; color: #e6eee9; }
   .hero__ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0 2.5rem; }
-  .hero__facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; margin: 0; max-width: 820px; border-top: 1px solid rgba(250,246,238,.35); border-bottom: 1px solid rgba(250,246,238,.35); }
-  .hero__facts > div { padding: 1.1rem 2.25rem 1.2rem 0; }
-  .hero__facts > div + div { padding-left: 2.25rem; border-left: 1px solid rgba(250,246,238,.2); }
-  .hero__facts dt { font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #9ED9B5; margin-bottom: .35rem; }
-  .hero__facts dd { margin: 0; }
-  .hero__facts strong { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.05; letter-spacing: -.01em; color: var(--cream); font-variant-numeric: lining-nums; }
-  .hero__facts em { display: block; font-family: var(--display); font-style: italic; font-size: .95rem; color: #cfe0d6; margin-top: .3rem; }
-  @media (max-width: 720px) {
-    .hero__facts { grid-template-columns: 1fr; }
-    .hero__facts > div, .hero__facts > div + div { padding: .9rem 0; border-left: 0; }
-    .hero__facts > div + div { border-top: 1px solid rgba(250,246,238,.2); }
-  }
+  .hero__proof { max-width: 720px; }
+  .hero__proof-src { margin: .9rem 0 0; font-size: .85rem; color: #cfe0d6; }
+  .hero__proof-src a { color: var(--cream); }
   .about-logo { width: 220px; height: auto; margin: 0 auto 1.5rem; }
   .big { font-family: var(--display); font-size: 1.4rem; font-style: italic; color: var(--green); }
   .included { margin-top: 2.5rem; }

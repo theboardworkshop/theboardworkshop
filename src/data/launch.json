@@ -1,0 +1,4 @@
+{
+  "_comment": "Launch switch. false = public but hidden from search engines (noindex header, meta tag, robots.txt disallow). Set to true at launch, commit and push.",
+  "indexable": false
+}

@@ -7,7 +7,17 @@ const list = rest.slice(0, Math.max(0, limit - 1));
 ---
 <div class="t">
   <div class="stats">
-    {stats.map((s) => <div class="stat"><strong>{s.value}</strong><span>{s.label}</span></div>)}
+    {stats.map((s) => {
+      const m = s.value.match(/^([\d.]+)(.*)$/);
+      const num = m ? m[1] : '';
+      const dec = num.includes('.') ? num.split('.')[1].length : 0;
+      return (
+        <div class="stat">
+          <strong data-count={num} data-decimals={dec} data-suffix={m ? m[2] : ''}>{s.value}</strong>
+          <span>{s.label}</span>
+        </div>
+      );
+    })}
   </div>
   <figure class="featured">
     <blockquote>“{featured.quote}”</blockquote>
@@ -28,7 +38,7 @@ const list = rest.slice(0, Math.max(0, limit - 1));
   .t { display: grid; gap: 2rem; margin-top: 2rem; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; max-width: 640px; margin-inline: auto; width: 100%; }
   .stat { background: var(--white); border-radius: var(--radius); padding: 1.4rem; text-align: center; }
-  .stat strong { display: block; font-family: var(--display); font-size: 2.6rem; color: var(--green); line-height: 1; margin-bottom: .4rem; }
+  .stat strong { display: block; font-variant-numeric: tabular-nums; font-family: var(--display); font-size: 2.6rem; color: var(--green); line-height: 1; margin-bottom: .4rem; }
   .stat span { color: var(--stone); font-size: .95rem; }
   .featured { margin: 0 auto; max-width: 860px; text-align: center; }
   .featured blockquote { font-family: var(--display); font-style: italic; font-size: clamp(1.35rem, 2.6vw, 1.85rem); line-height: 1.35; margin: 0 0 .75rem; color: var(--forest); }
@@ -38,3 +48,35 @@ const list = rest.slice(0, Math.max(0, limit - 1));
   .card blockquote { margin: 0 0 1rem; font-size: 1.05rem; }
   .src { text-align: center; color: var(--stone); font-size: .9rem; margin: 0; }
 </style>
+
+
+<script>
+  const els = document.querySelectorAll<HTMLElement>('[data-count]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (els.length && !reduce && 'IntersectionObserver' in window) {
+    const run = (el: HTMLElement) => {
+      const end = parseFloat(el.dataset.count || '0');
+      const dec = parseInt(el.dataset.decimals || '0', 10);
+      const suf = el.dataset.suffix || '';
+      const dur = 1600;
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - t0) / dur);
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = (end * e).toFixed(dec) + suf;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { io.unobserve(en.target); run(en.target as HTMLElement); }
+      });
+    }, { threshold: 0.6 });
+    els.forEach((el) => {
+      el.setAttribute('aria-label', el.textContent || '');
+      el.textContent = (0).toFixed(parseInt(el.dataset.decimals || '0', 10)) + (el.dataset.suffix || '');
+      io.observe(el);
+    });
+  }
+</script>

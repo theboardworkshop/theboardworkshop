@@ -7,6 +7,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 import { img } from '../lib/img';
+import launch from '../data/launch.json';
 
 interface Props {
   title: string;
@@ -54,7 +55,7 @@ const jsonLd = [business, ...schema];
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  {noindex && <meta name="robots" content="noindex" />}
+  {(noindex || !launch.indexable) && <meta name="robots" content="noindex, nofollow" />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
   <meta name="theme-color" content="#194A55" />
@@ -72,5 +73,24 @@ const jsonLd = [business, ...schema];
   <Header />
   <main id="main"><slot /></main>
   <Footer />
+  <script>
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && 'IntersectionObserver' in window) {
+      const targets = document.querySelectorAll('main > section:not(.hero) > .container, main article > .section');
+      document.documentElement.classList.add('reveal-on');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+      targets.forEach((t) => {
+        t.classList.add('reveal');
+        if (t.getBoundingClientRect().top < window.innerHeight) t.classList.add('in');
+        io.observe(t);
+      });
+    }
+    const hdr = document.querySelector('.site-header');
+    const onScroll = () => hdr?.classList.toggle('is-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  </script>
 </body>
 </html>

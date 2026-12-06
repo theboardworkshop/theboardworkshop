@@ -2,11 +2,25 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Page Not Found | The Board Experience" description="This page could not be found." noindex>
-  <section class="section center">
+  <section class="section center nf">
     <div class="container narrow">
-      <h1>Page not found</h1>
-      <p class="lede">The page you're looking for has moved or doesn't exist.</p>
-      <a href="/" class="btn btn--green">Go to the home page</a>
+      <span class="eyebrow">Error 404</span>
+      <h1>This board is <em>missing a piece</em></h1>
+      <p class="lede">The page you're looking for has moved or doesn't exist. Here's where most people are headed:</p>
+      <div class="nf__links">
+        <a href="/" class="btn btn--green">Home</a>
+        <a href="/contact" class="btn btn--coral">Get a Quote</a>
+      </div>
+      <ul class="nf__more">
+        <li><a href="/facilitators">Meet the facilitators</a></li>
+        <li><a href="/blog">Read the blog</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+      </ul>
     </div>
   </section>
 </Base>
+<style>
+  .nf { padding-block: clamp(5rem, 12vw, 8rem); }
+  .nf__links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin: 2rem 0 1.5rem; }
+  .nf__more { list-style: none; padding: 0; margin: 0; display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; font-weight: 500; }
+</style>

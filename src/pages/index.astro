@@ -70,11 +70,11 @@ const schema = [
         <a href="#quote" class="btn btn--coral">Plan a Workshop for Your Team</a>
         <a href="#included" class="btn btn--ghost">See What's Included</a>
       </div>
-      <ul class="hero__facts">
-        <li><strong>2 hours</strong> facilitated</li>
-        <li><strong>12 to 20</strong> people, larger available</li>
-        <li><strong>$1,750 to $2,500</strong> all-inclusive, sized to your group</li>
-      </ul>
+      <dl class="hero__facts">
+        <div><dt>Duration</dt><dd><strong>2 hours</strong><em>professionally facilitated</em></dd></div>
+        <div><dt>Group size</dt><dd><strong>12&ndash;20</strong><em>people, larger groups welcome</em></dd></div>
+        <div><dt>Investment</dt><dd><strong>$1,750&ndash;2,500</strong><em>all-inclusive, sized to your group</em></dd></div>
+      </dl>
     </div>
   </section>
 
@@ -234,8 +234,18 @@ const schema = [
   .hero h1 { color: var(--cream); max-width: 16ch; }
   .hero__sub { font-size: 1.2rem; max-width: 56ch; color: #e6eee9; }
   .hero__ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0 2.5rem; }
-  .hero__facts { display: flex; flex-wrap: wrap; gap: .75rem 2rem; list-style: none; padding: 0; margin: 0; color: #cfe0d6; font-size: .98rem; }
-  .hero__facts strong { color: var(--cream); }
+  .hero__facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; margin: 0; max-width: 820px; border-top: 1px solid rgba(250,246,238,.35); border-bottom: 1px solid rgba(250,246,238,.35); }
+  .hero__facts > div { padding: 1.1rem 2.25rem 1.2rem 0; }
+  .hero__facts > div + div { padding-left: 2.25rem; border-left: 1px solid rgba(250,246,238,.2); }
+  .hero__facts dt { font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #9ED9B5; margin-bottom: .35rem; }
+  .hero__facts dd { margin: 0; }
+  .hero__facts strong { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.05; letter-spacing: -.01em; color: var(--cream); font-variant-numeric: lining-nums; }
+  .hero__facts em { display: block; font-family: var(--display); font-style: italic; font-size: .95rem; color: #cfe0d6; margin-top: .3rem; }
+  @media (max-width: 720px) {
+    .hero__facts { grid-template-columns: 1fr; }
+    .hero__facts > div, .hero__facts > div + div { padding: .9rem 0; border-left: 0; }
+    .hero__facts > div + div { border-top: 1px solid rgba(250,246,238,.2); }
+  }
   .about-logo { width: 220px; height: auto; margin: 0 auto 1.5rem; }
   .big { font-family: var(--display); font-size: 1.4rem; font-style: italic; color: var(--green); }
   .included { margin-top: 2.5rem; }

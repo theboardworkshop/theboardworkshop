@@ -11,6 +11,9 @@ export async function getStaticPaths() {
 const { post, posts } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
+const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 225));
+const dateStr = d.pubDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const related = posts.filter((p) => p.id !== post.id).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
 const schema = [{
   '@context': 'https://schema.org',
@@ -32,6 +35,7 @@ const schema = [{
         <a href="/blog" class="eyebrow">← Blog</a>
         <h1>{d.title}</h1>
         <p class="lede">{d.description}</p>
+        <p class="meta"><time datetime={d.pubDate.toISOString()}>{dateStr}</time><span aria-hidden="true">·</span>{minutes} min read</p>
       </div>
     </header>
     <div class="container narrow">
@@ -49,9 +53,14 @@ const schema = [{
   <section class="section section--sage">
     <div class="container">
       <h2>More team building ideas</h2>
-      <ul class="related">
-        {related.map((p) => <li><a href={`/blog/${p.id}`}>{p.data.title}</a></li>)}
-      </ul>
+      <div class="grid grid-3 related">
+        {related.map((p) => (
+          <article class="card">
+            <a href={`/blog/${p.id}`}><img src={img(p.data.image)} alt={p.data.imageAlt} loading="lazy" width="480" height="360" /></a>
+            <div class="card__body"><h3><a href={`/blog/${p.id}`}>{p.data.title}</a></h3></div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 </Base>
@@ -63,6 +72,9 @@ const schema = [{
   .hero-img { margin-top: -4rem; aspect-ratio: 16 / 9; box-shadow: 0 12px 32px rgba(15,43,50,.12); }
   .cta { margin-top: 3rem; padding: 2rem; border-radius: var(--radius); background: var(--green); color: var(--cream); }
   .cta h2 { color: var(--cream); font-size: 1.6rem; }
-  .related { list-style: none; padding: 0; display: grid; gap: .75rem; }
-  .related a { font-family: var(--display); font-size: 1.2rem; }
+  .meta { display: flex; gap: .6rem; color: var(--stone); font-size: .92rem; margin: 0; }
+  .related { margin-top: 1.5rem; }
+  .related h3 { font-size: 1.15rem; margin: 0; }
+  .related h3 a { color: var(--forest); text-decoration: none; }
+  .related h3 a:hover { color: var(--herb); }
 </style>

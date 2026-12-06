@@ -18,7 +18,8 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description, image = '/images/brand/og-default.jpg', type = 'website', schema = [], noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', site.url).href;
+const cleanPath = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(cleanPath, site.url).href;
 const ogImage = new URL(img(image), site.url).href;
 
 const business = {
